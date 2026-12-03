@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #322422; color: #fffaf0; font-family: "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; }
+main { position: fixed; inset: 0; overflow: hidden; isolation: isolate; }
+#scene { position: absolute; inset: 0; z-index: -1; touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; width: 100%; height: 100%; }
+nav, h1, footer, .controls p { text-shadow: 0 1px 5px #000, 0 0 12px #000; }
+nav, h1 { position: absolute; top: max(12px, env(safe-area-inset-top)); margin: 0; }
+nav { left: max(14px, env(safe-area-inset-left)); font-size: 14px; font-weight: 700; }
+a { color: inherit; }
+nav a { text-decoration: none; }
+h1 { right: max(14px, env(safe-area-inset-right)); font-size: clamp(17px, 3vw, 28px); line-height: 1; pointer-events: none; }
+h1 span { color: #ff944d; }
+/* A short speaker credit above a film subtitle leaves the table visible. */
+#speech {
+  --ink: #f4c67b;
+  position: absolute;
+  left: max(5%, env(safe-area-inset-left));
+  top: 25%;
+  width: max-content;
+  max-width: min(88%, 37rem);
+  color: #fffaf0;
+  pointer-events: none;
+  isolation: isolate;
+}
+#speech::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1em -1.75em;
+  background: radial-gradient(ellipse at 38% 55%, #20160fce 8%, #20160f77 48%, transparent 74%);
+}
+#speaker {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-bottom: .32em;
+  color: var(--ink);
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 800;
+  text-shadow: 0 1px 3px #19140f, 0 0 6px #19140f;
+}
+#speaker::before { content: ""; width: 1.1em; height: 2px; background: currentColor; }
+#speaker[data-who="buddy"] { --ink: #baf0ce; }
+#speaker[data-who="manager"] { --ink: #ffbfad; }
+#line {
+  margin: 0;
+  font-size: clamp(21px, 2.5vw, 37px);
+  line-height: 1.24;
+  font-weight: 850;
+  letter-spacing: -.055em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: 0 2px 2px #20160f, 0 2px 10px #20160fc9;
+}
+#scene.result #speech { top: auto; bottom: 25%; max-width: min(88%, 55rem); }
+#scene.result #line { font-size: clamp(32px, 5.2vw, 76px); letter-spacing: -.065em; }
+.controls { position: absolute; inset: auto 0 max(30px, calc(env(safe-area-inset-bottom) + 25px)); display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.controls p:empty { display: none; }
+.controls p { margin: 0; font-size: clamp(12px, 1.5vw, 15px); font-weight: 600; }
+#action {
+  --accent: #abebaa;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 146px;
+  min-height: 48px;
+  padding: 9px 22px;
+  border: 1px solid #fff7db70;
+  border-radius: 30px;
+  background: #18231ff0;
+  color: #fffaf0;
+  box-shadow: 0 3px 16px #120e1038;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+#action[data-kind="beer"] { --accent: #ffd17c; }
+#action::before {
+  content: "";
+  width: 11px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--accent);
+  border-radius: 1px 1px 3px 3px;
+  background: linear-gradient(to top, var(--accent) 0 100%) bottom / 100% 34% no-repeat;
+  transform: rotate(-9deg);
+}
+#action[data-held] { transform: scale(.96); border-color: var(--accent); background: #102019; }
+#action[data-held]::before { animation: glass-fill 1.15s ease-in-out infinite alternate; }
+@keyframes glass-fill { to { background-size: 100% 82%; } }
+#scene.result + .controls #action::before { content: "↻"; border: 0; width: auto; height: auto; background: none; color: #fffaf0; font: 21px/1 system-ui; transform: none; }
+#action:focus-visible { outline: 3px solid #fffaf0; outline-offset: 4px; }
+footer { position: absolute; bottom: max(3px, env(safe-area-inset-bottom)); right: max(8px, env(safe-area-inset-right)); font-size: 10px; }
+@media (max-height: 460px) and (orientation: landscape) {
+  .controls { left: auto; right: 12px; justify-items: end; } .controls p { font-size: 12px; }
+}
+
+#scene.result #speech { animation: reaction .16s .20s both; }
+@keyframes reaction { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #scene.result #speech { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #action { transition: none; }
+  #action[data-held]::before { animation: none; background-size: 100% 82%; }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2e7">
+<title>회식 소맥 말기</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+  <nav><a href="../index.html">← 게임 목록</a></nav>
+  <h1>회식 소맥 말기<span>.</span></h1>
+  <section id="scene" aria-label="소맥 따르기">
+    <canvas aria-label="회식 테이블과 소맥잔"></canvas>
+    <div id="speech" aria-live="polite"><small id="speaker">부장님</small><p id="line">자, 막내가 한 번 말아봐~</p></div>
+  </section>
+  <div class="controls"><p id="help">꾹 눌러 소주를 따르고 손을 떼세요.</p><button id="action">소주 따르기</button></div>
+  <footer>사진 <a href="https://commons.wikimedia.org/wiki/File:Korean_BBQ_Seoul.jpg">Korean BBQ Seoul · kallerna</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 축소·크롭</footer>
+</main>
+<script src="../shared/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

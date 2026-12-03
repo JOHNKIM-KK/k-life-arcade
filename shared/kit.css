@@ -1,0 +1,25 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #14181f; overflow: hidden; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; color: #1b1b1b; }
+body { display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.kit-root { position: relative; touch-action: none; }
+.kit-root canvas { display: block; }
+.kit-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(20, 24, 31, .45); }
+.kit-overlay.show { display: flex; }
+.kit-panel { background: #fff; border: 3px solid #1b1b1b; border-radius: 1.2em; padding: 1.8em 2.4em; text-align: center; max-width: 34em; box-shadow: 0 .5em 0 #1b1b1b; }
+.kit-hook { color: #e63946; font-weight: 900; font-size: 1.4em; margin-bottom: .2em; }
+.kit-title h1 { font-size: 2.8em; font-weight: 900; letter-spacing: -.03em; margin-bottom: .4em; }
+.kit-panel p { font-size: 1.05em; line-height: 1.55; color: #444; margin-bottom: 1.2em; white-space: pre-line; }
+.kit-result h2 { font-size: 2em; font-weight: 900; margin-bottom: .4em; }
+.kit-stats { display: flex; gap: 1em; justify-content: center; margin: .6em 0 1.4em; flex-wrap: wrap; }
+.kit-stats div { background: #f3f4f6; border-radius: .8em; padding: .6em 1em; min-width: 6em; }
+.kit-stats b { display: block; font-size: 1.6em; font-weight: 900; }
+.kit-stats span { font-size: .85em; color: #666; }
+.kit-row { display: flex; gap: .8em; justify-content: center; }
+.kit-btn { font: inherit; font-weight: 900; font-size: 1.15em; padding: .6em 1.6em; border: 3px solid #1b1b1b; border-radius: .8em; background: #ffd23f; cursor: pointer; box-shadow: 0 .25em 0 #1b1b1b; }
+.kit-btn:active { transform: translateY(.2em); box-shadow: 0 .05em 0 #1b1b1b; }
+.kit-btn.ghost { background: #fff; }
+.kit-link { display: inline-block; margin-top: 1em; color: #666; font-size: .9em; }
+.kit-home { position: fixed; top: 10px; left: 12px; color: #cbd2dc; font-size: 14px; text-decoration: none; font-weight: 700; z-index: 10; }
+.kit-home:hover { color: #fff; }
+.kit-toast { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); background: #1b1b1b; color: #fff; font-weight: 800; padding: .5em 1.1em; border-radius: 999px; transition: opacity .4s; pointer-events: none; }
+.kit-toast.out { opacity: 0; }
