@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>믹스커피 타기</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+  <div class="backdrop"></div>
+  <nav><a href="../index.html">← 게임 목록</a></nav>
+  <h1>믹스커피 타기<span>.</span></h1>
+  <section id="scene" aria-label="믹스커피 타기">
+    <div class="speech" aria-live="polite"><small>과장님</small><p id="line">커피 한 잔만 타줄래?</p></div>
+    <div class="kettle" aria-hidden="true"><div class="kettle-body"></div><div class="spout"></div></div>
+    <div class="stream" aria-hidden="true"></div>
+    <div class="cup" aria-label="종이컵"><div class="coffee" id="coffee"></div><div class="cup-rim"></div><div class="cup-mark">COFFEE</div><div class="stick" id="stick"><span>믹스커피</span></div></div>
+    <div class="extra-cups" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+  <div class="controls"><p id="help">꾹 눌러 물을 붓고 손을 떼세요.</p><button id="action">물 따르기</button></div>
+  <footer>사진 <a href="https://commons.wikimedia.org/wiki/File:Korean_coffee_mix_Maxim.jpg">Korean coffee mix Maxim · Startandstar</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
