@@ -2,25 +2,28 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a211b">
 <title>믹스커피 타기</title>
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
 <main>
-  <div class="backdrop"></div>
   <nav><a href="../index.html">← 게임 목록</a></nav>
   <h1>믹스커피 타기<span>.</span></h1>
   <section id="scene" aria-label="믹스커피 타기">
-    <div class="speech" aria-live="polite"><small>과장님</small><p id="line">커피 한 잔만 타줄래?</p></div>
-    <div class="kettle" aria-hidden="true"><div class="kettle-body"></div><div class="spout"></div></div>
-    <div class="stream" aria-hidden="true"></div>
-    <div class="cup" aria-label="종이컵"><div class="coffee" id="coffee"></div><div class="cup-rim"></div><div class="cup-mark">COFFEE</div><div class="stick" id="stick"><span>믹스커피</span></div></div>
-    <div class="extra-cups" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas aria-label="사무실 사람들과 종이컵 믹스커피"></canvas>
+    <div id="speech" aria-live="polite">
+      <small id="speaker">부장님</small>
+      <p id="line">막내야, 커피 한 잔.</p>
+      <p id="aside"></p>
+    </div>
+    <div id="stamp" aria-hidden="true"></div>
   </section>
-  <div class="controls"><p id="help">꾹 눌러 물을 붓고 손을 떼세요.</p><button id="action">물 따르기</button></div>
-  <footer>사진 <a href="https://commons.wikimedia.org/wiki/File:Korean_coffee_mix_Maxim.jpg">Korean coffee mix Maxim · Startandstar</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></footer>
+  <div class="controls"><p id="help"></p><button id="action" type="button">물 붓기</button></div>
+  <footer>사진 <a href="https://commons.wikimedia.org/wiki/File:People_at_the_office_of_Yahoo_Taiwan_2019-06-05.jpg">Wang Yu Ching / Office of the President (Taiwan)</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 압축</footer>
 </main>
+<script src="../shared/kit.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

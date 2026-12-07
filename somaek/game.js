@@ -264,6 +264,7 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => end(e.code));
 window.addEventListener('blur', () => end(input));
+document.addEventListener('contextmenu', e => { if (!e.target.closest('a')) e.preventDefault(); });
 action.addEventListener('click', e => {
   if (e.detail === 0 && input === null) {
     if (S.phase === 'pour') stopPour(); else { begin('click'); input = null; }
