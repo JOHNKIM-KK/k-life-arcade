@@ -68,7 +68,7 @@ const MISS = {
     strong: ['진하게랬다고 진짜 한약을 달여 오냐'],
   },
   chief: {
-    weak: ['보통이 제일 어렵다니까. 그래서 아직 사원이지'],
+    weak: ['보통이 제일 어렵다니까. 그래서 아직 막내지'],
     strong: ['보통이라고 했지. 귀는 장식이야?'],
   },
   manager: {
@@ -102,15 +102,15 @@ const STAMP = {
 
 // ─── 등장인물 (사진 속 얼굴 위치, 0~1) ────────────────────────────────
 const CAST = {
-  boss: { name: '부장님', x: .778, y: .168, pref: 'strong' },
-  chief: { name: '차장님', x: .962, y: .352, pref: 'normal' },
-  manager: { name: '과장님', x: .768, y: .400, pref: 'weak' },
-  kim: { name: '김 대리', x: .474, y: .362 },
-  buddy: { name: '입사 동기', x: .315, y: .352 },
+  boss: { name: '부장님', x: .75, y: .39, pref: 'strong' },
+  chief: { name: '김 대리', x: .184, y: .35, pref: 'normal' },
+  manager: { name: '과장님', x: .456, y: .39, pref: 'weak' },
+  kim: { name: '옆자리 박 사원', x: .05, y: .6 },
+  buddy: { name: '입사 동기', x: .05, y: .6 },
 };
 const ORDERS = {
   boss: ['미스김 없으니까 막내가 타 와. 진~하게.', '나 때는 막내가 알아서 타 왔어~ 진하게.', '어이, 커피. 진하게. 말 안 해도 알지?'],
-  chief: ['커피 한 잔. 보통으로. 센스 있게.', '나는 보통. 딱 종이컵 선까지. 알지?', '커피는 기본이야. 기본만 해 와.'],
+  chief: ['막내야, 나도 한 잔. 보통으로. 센스 있게.', '부장님 거 타는 김에 내 것도. 보통.', '나는 보통. 딱 종이컵 선까지. 알지?'],
   manager: ['나 위 안 좋은 거 알지? 연~하게.', '연하게. 근데 알아서 잘.', '김비서가 타 주던 그 맛으로. 연하게.'],
 };
 const PREFS = {
@@ -140,7 +140,7 @@ const line = document.querySelector('#line');
 const aside = document.querySelector('#aside');
 const stamp = document.querySelector('#stamp');
 const photo = new Image();
-photo.src = 'office.jpg';
+photo.src = 'k-office.jpg';
 
 const S = { phase: 'powder', time: 0 };
 const G = {};
@@ -191,7 +191,8 @@ function reset() {
   aside.classList.remove('on');
   action.removeAttribute('data-held');
   say(who, nextLine(ORDERS[who]));
-  help.textContent = `${CAST[who].name}은 ${pref.label} — ${pref.hint}`;
+  const nm = CAST[who].name, jong = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
+  help.textContent = `${nm}${jong ? '은' : '는'} ${pref.label} — ${pref.hint}`;
   setButton('봉지 뜯는 중…', 'pour', true);
 }
 
