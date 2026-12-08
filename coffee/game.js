@@ -77,16 +77,16 @@ const MISS = {
   },
 };
 
-// 옆자리 동료들의 속닥속닥 (요즘 사원 시점).
-const ASIDE = {
-  overflow: ['(속닥) 또 \'나 때는\' 시작이다', '(속닥) 행주 어딨어 행주', '(속닥) 블라인드에 올라가겠다'],
-  toolittle: ['(속닥) 용기 있다 진짜', '(속닥) 커피 타러 입사한 거 아닌데…', '(속닥) 일부러 저렇게 타면 당번 빠진대'],
-  strong: ['(속닥) 우리 오늘 야근각이다', '(속닥) 그냥 캡슐 머신 사 주세요…', '(속닥) 저거 드시면 오늘 퇴근 안 하신다'],
-  weak: ['(속닥) 미스김이 누군데…', '(속닥) 라떼 나왔다 라떼', '(속닥) 그냥 본인이 타 드시면…'],
-  lumpy: ['(속닥) 휘 한 번 하더라', '(속닥) 알아서 하라며…', '(속닥) 이거 직장 내 괴롭힘 신고 되나?'],
-  cold: ['(속닥) 젓다가 잠든 줄', '(속닥) 칼퇴 얘기는 왜 나와…', '(속닥) 커피 하나로 인성 평가 중'],
-  good: ['(속닥) 휴, 살았다', '(속닥) 저게 저분 최대 칭찬이야', '(속닥) 표정 관리 해, 표정'],
-  perfect: ['(속닥) 축하해, 평생 커피 당번 당첨', '(속닥) 적당히 했어야지…', '(속닥) 미스김 2대 취임식이네', '(속닥) 커피 잘 탄다고 승진은 안 시켜 줘'],
+// 부장님 없는 단톡방 알림 (요즘 사원 시점).
+const CHAT = {
+  overflow: ['박 사원: 수도세 아깝대 ㅋㅋ 부장님이 내심?', '동기: 행주 갖다줄까? 아 안 갖다줄 거임 ㅎ', '박 사원: 방금 "나 때는" 세 번 나옴 ㅋㅋ'],
+  toolittle: ['박 사원: 반 잔 실화냐 ㅋㅋ 용기 인정', '동기: 그렇게 타도 당번 안 빠짐 ㅋ'],
+  strong: ['박 사원: 한약 ㅋㅋㅋ 너 때문에 다 야근각', '동기: 저거 드시면 오늘 퇴근 안 하심 🙂'],
+  weak: ['박 사원: 미스김이 누군데 ㅋㅋㅋ', '동기: 보리차 ㅋㅋㅋㅋ 근데 맛있어 보임'],
+  lumpy: ['박 사원: 휘 한 번 하더라 ㅋㅋ', '동기: "알아서" = 내 맘에 들게'],
+  cold: ['박 사원: 젓다가 잠든 줄', '동기: 너 젓는 동안 점심 메뉴 고름. 너 빼고 ㅎ'],
+  good: ['박 사원: "됐어 가 봐" = 저분 최대 칭찬임', '동기: 입꼬리 다 보임 ㅋㅋ 표정 관리해'],
+  perfect: ['박 사원: 축 평생 커피 당번 🎊', '동기: 미스김 2대 취임식 ㅋㅋㅋ'],
 };
 
 const STAMP = {
@@ -137,7 +137,7 @@ const action = document.querySelector('#action');
 const help = document.querySelector('#help');
 const speaker = document.querySelector('#speaker');
 const line = document.querySelector('#line');
-const aside = document.querySelector('#aside');
+const chat = document.querySelector('#chat');
 const stamp = document.querySelector('#stamp');
 const photo = new Image();
 photo.src = 'k-office.jpg';
@@ -187,8 +187,7 @@ function reset() {
   });
   scene.classList.remove('result');
   stamp.innerHTML = '';
-  aside.textContent = '';
-  aside.classList.remove('on');
+  chat.classList.remove('on');
   action.removeAttribute('data-held');
   say(who, nextLine(ORDERS[who]));
   const nm = CAST[who].name, jong = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
@@ -219,8 +218,7 @@ function finish() {
   action.removeAttribute('data-held');
   scene.classList.add('result');
   say(S.who, nextLine(pool));
-  const mate = Math.random() < .5 ? 'kim' : 'buddy';
-  aside.textContent = `${CAST[mate].name} ${nextLine(ASIDE[type])}`;
+  chat.querySelector('p').textContent = nextLine(CHAT[type]);
   stamp.innerHTML = STAMP[type];
   help.textContent = '';
   setButton('한 잔 더', 'pour');
@@ -356,7 +354,7 @@ function update(dt) {
       break;
     case 'result':
       S.resultT += dt;
-      if (S.resultT > 1.1) aside.classList.add('on');
+      if (S.resultT > 1.1 && !chat.classList.contains('on')) { chat.classList.add('on'); Kit.sfx.play('pop'); }
       break;
   }
 }
