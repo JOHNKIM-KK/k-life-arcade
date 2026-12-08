@@ -1,7 +1,7 @@
 'use strict';
 
 // ─── 대사 ───────────────────────────────────────────────────────────────
-// 주문한 상사가 결과를 보고 하는 말. 밴드마다 랜덤(셔플 백)으로 나온다.
+// 꼰대 상사(부장님·과장님)가 결과를 보고 하는 말. 밴드마다 랜덤(셔플 백)으로 나온다.
 const LINES = {
   overflow: [
     '수도세 아깝다',
@@ -55,7 +55,7 @@ const LINES = {
   perfect: [
     '오늘부터 자네가 커피 담당이야',
     '앞으로 자네가 미스김이야',
-    '김비서 은퇴하고 드디어 후계자가 나왔네',
+    '김비서, 이제 자네 은퇴해도 되겠어',
     '이 센스로 보고서도 좀 써 봐',
     '손님 오면 무조건 자네 부른다. 휴가는… 나중에 얘기하고',
   ],
@@ -67,26 +67,22 @@ const MISS = {
     weak: ['내가 진하게라고 했지, 보리차라고 했나?'],
     strong: ['진하게랬다고 진짜 한약을 달여 오냐'],
   },
-  chief: {
-    weak: ['보통이 제일 어렵다니까. 그래서 아직 막내지'],
-    strong: ['보통이라고 했지. 귀는 장식이야?'],
-  },
   manager: {
     strong: ['위 안 좋다고 했잖아… 나 죽으라고?'],
     weak: ['연하게랬다고 진짜 물을 주냐'],
   },
 };
 
-// 부장님 없는 단톡방 알림 (요즘 사원 시점).
-const CHAT = {
-  overflow: ['박 사원: 수도세 아깝대 ㅋㅋ 부장님이 내심?', '동기: 행주 갖다줄까? 아 안 갖다줄 거임 ㅎ', '박 사원: 방금 "나 때는" 세 번 나옴 ㅋㅋ'],
-  toolittle: ['박 사원: 반 잔 실화냐 ㅋㅋ 용기 인정', '동기: 그렇게 타도 당번 안 빠짐 ㅋ'],
-  strong: ['박 사원: 한약 ㅋㅋㅋ 너 때문에 다 야근각', '동기: 저거 드시면 오늘 퇴근 안 하심 🙂'],
-  weak: ['박 사원: 미스김이 누군데 ㅋㅋㅋ', '동기: 보리차 ㅋㅋㅋㅋ 근데 맛있어 보임'],
-  lumpy: ['박 사원: 휘 한 번 하더라 ㅋㅋ', '동기: "알아서" = 내 맘에 들게'],
-  cold: ['박 사원: 젓다가 잠든 줄', '동기: 너 젓는 동안 점심 메뉴 고름. 너 빼고 ㅎ'],
-  good: ['박 사원: "됐어 가 봐" = 저분 최대 칭찬임', '동기: 입꼬리 다 보임 ㅋㅋ 표정 관리해'],
-  perfect: ['박 사원: 축 평생 커피 당번 🎊', '동기: 미스김 2대 취임식 ㅋㅋㅋ'],
+// 김비서: 10년 차 커피 담당. 자기가 주문했을 때 하는 말.
+const KIM_LINES = {
+  overflow: ['행주는 셀프야', '나 10년 동안 한 번도 안 흘렸거든?'],
+  toolittle: ['이거 시음용이니?', '반 잔은 부장님한테나 드려'],
+  strong: ['보통이라고 했지. 귀는 장식이야?', '이거 부장님 거랑 바뀐 거 아니지?'],
+  weak: ['보통이 제일 어렵지? 그래서 아직 막내야', '이거 내가 탔다고 하지 마'],
+  lumpy: ['덩어리 남은 거, 부장님한텐 비밀로 해 줄게', '스틱은 장식으로 주는 거 아니야'],
+  cold: ['젓다가 내 퇴근 시간 지났어', '식었네. 부장님 앞에서 이러면 끝이야'],
+  good: ['음… 내 거 70점', '나쁘진 않네. 내 후임 하기엔 아직이고'],
+  perfect: ['…너 내 자리 노리니?', '부장님한텐 내가 탔다고 할게'],
 };
 
 const STAMP = {
@@ -103,14 +99,12 @@ const STAMP = {
 // ─── 등장인물 (사진 속 얼굴 위치, 0~1) ────────────────────────────────
 const CAST = {
   boss: { name: '부장님', x: .75, y: .39, pref: 'strong' },
-  chief: { name: '김 대리', x: .184, y: .35, pref: 'normal' },
+  kim: { name: '김비서', x: .184, y: .35, pref: 'normal' },
   manager: { name: '과장님', x: .456, y: .39, pref: 'weak' },
-  kim: { name: '옆자리 박 사원', x: .05, y: .6 },
-  buddy: { name: '입사 동기', x: .05, y: .6 },
 };
 const ORDERS = {
   boss: ['미스김 없으니까 막내가 타 와. 진~하게.', '나 때는 막내가 알아서 타 왔어~ 진하게.', '어이, 커피. 진하게. 말 안 해도 알지?'],
-  chief: ['막내야, 나도 한 잔. 보통으로. 센스 있게.', '부장님 거 타는 김에 내 것도. 보통.', '나는 보통. 딱 종이컵 선까지. 알지?'],
+  kim: ['부장님 거 타는 김에 내 것도. 보통. 내가 타던 대로.', '10년 동안 내가 탔으니까 오늘은 막내가 타 봐. 보통.', '나는 보통. 종이컵 선. 그거 하나 못 맞추면… 알지?'],
   manager: ['나 위 안 좋은 거 알지? 연~하게.', '연하게. 근데 알아서 잘.', '김비서가 타 주던 그 맛으로. 연하게.'],
 };
 const PREFS = {
@@ -120,10 +114,10 @@ const PREFS = {
 };
 const RIDGE = .60;
 const LIVE = {
-  more: ['buddy', ['더 더', '아직이야 아직', '눈치 보지 말고 부어']],
-  close: ['buddy', ['어어 거기!', '지금이야 지금!', '멈춰!!']],
-  over: ['kim', ['선 넘었다 선!', '그만그만그만', '아 망했다…']],
-  danger: ['kim', ['넘친다 넘쳐!!', '행주! 행주!']],
+  more: ['kim', ['더 부어, 더', '그걸로 누구 코에 붙이게?', '아직이야, 아직']],
+  close: ['kim', ['어, 거기', '지금이야', '…멈출 때 됐는데?']],
+  over: ['kim', ['어머, 선 넘었다', '어머 어머 어머', '나 모른다?']],
+  danger: ['kim', ['넘친다 넘쳐!', '행주는 셀프야']],
 };
 
 // ─── 기본 세팅 ─────────────────────────────────────────────────────────
@@ -137,7 +131,6 @@ const action = document.querySelector('#action');
 const help = document.querySelector('#help');
 const speaker = document.querySelector('#speaker');
 const line = document.querySelector('#line');
-const chat = document.querySelector('#chat');
 const stamp = document.querySelector('#stamp');
 const photo = new Image();
 photo.src = 'k-office.jpg';
@@ -171,7 +164,7 @@ function setButton(label, kind, disabled = false) {
 
 function nextOrderer() {
   if (!queue.length) {
-    queue = Kit.shuffle(['boss', 'chief', 'manager']);
+    queue = Kit.shuffle(['boss', 'kim', 'manager']);
     if (queue[queue.length - 1] === lastWho) queue.reverse();
   }
   return (lastWho = queue.pop());
@@ -187,7 +180,6 @@ function reset() {
   });
   scene.classList.remove('result');
   stamp.innerHTML = '';
-  chat.classList.remove('on');
   action.removeAttribute('data-held');
   say(who, nextLine(ORDERS[who]));
   const nm = CAST[who].name, jong = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
@@ -209,8 +201,8 @@ function band() {
 
 function finish() {
   const type = band();
-  const miss = MISS[S.who][type];
-  const pool = miss && Math.random() < .5 ? miss : LINES[type];
+  const miss = MISS[S.who]?.[type];
+  const pool = S.who === 'kim' ? KIM_LINES[type] : miss && Math.random() < .5 ? miss : LINES[type];
   S.phase = 'result';
   S.resultT = 0;
   S.face = CAST[S.who];
@@ -218,7 +210,6 @@ function finish() {
   action.removeAttribute('data-held');
   scene.classList.add('result');
   say(S.who, nextLine(pool));
-  chat.querySelector('p').textContent = nextLine(CHAT[type]);
   stamp.innerHTML = STAMP[type];
   help.textContent = '';
   setButton('한 잔 더', 'pour');
@@ -242,7 +233,7 @@ function begin(id) {
     S.phase = 'stir';
     setButton('손 떼면 완성', 'stir');
     help.textContent = '';
-    say('buddy', '휘휘~');
+    say('kim', '열 번은 저어, 열 번');
   }
 }
 
@@ -327,7 +318,7 @@ function update(dt) {
         input = null;
         action.removeAttribute('data-held');
         setButton('…', 'pour', true);
-        say('kim', '아아아아 넘친다!!');
+        say('kim', '어머머머 넘친다!!');
         Kit.sfx.play('splash');
         break;
       }
@@ -347,14 +338,13 @@ function update(dt) {
       S.stirT += dt;
       S.stickIn = Math.min(1, S.stickIn + dt * 6);
       if (S.stirT > 3) S.heat = Math.max(0, S.heat - dt * .3);
-      if (S.stirSaid < 1 && S.stirT > 1.1) { S.stirSaid = 1; say('buddy', '다 녹았다, 이제 됐어'); }
-      if (S.stirSaid < 2 && S.stirT > 3.2) { S.stirSaid = 2; say('kim', '언제까지 저어…?'); }
-      if (S.stirSaid < 3 && S.stirT > 4.6) { S.stirSaid = 3; say(S.who, '자네 지금 뭐 해?'); }
+      if (S.stirSaid < 1 && S.stirT > 1.1) { S.stirSaid = 1; say('kim', '다 녹았어, 이제 빼'); }
+      if (S.stirSaid < 2 && S.stirT > 3.2) { S.stirSaid = 2; say('kim', '그러다 식어…'); }
+      if (S.stirSaid < 3 && S.stirT > 4.6) { S.stirSaid = 3; say(S.who, S.who === 'kim' ? '너 지금 뭐 해?' : '자네 지금 뭐 해?'); }
       if (S.stirT >= 7) finish();
       break;
     case 'result':
       S.resultT += dt;
-      if (S.resultT > 1.1 && !chat.classList.contains('on')) { chat.classList.add('on'); Kit.sfx.play('pop'); }
       break;
   }
 }
